@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- v3.6：仅当用户手动开启「AI 兜底」并填入 Key 后才会联网；默认关闭时通知内容绝不上传 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- v8.14.13：QUERY_ALL_PACKAGES 全量应用列表权限已移除，改用下方 <queries> 精确声明可见范围 -->
+    <!-- v4.0：仅用于按用户在「个人设置」里的开关，把带时间的日程写入系统官方日历。
+         使用公开 CalendarContract API；READ 用于查询日历账户与去重，WRITE 用于插入事件。
+         用户未开启 / 未授权时不会执行任何日历操作。 -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+
+    <!-- v8.14.13 权限收紧：只声明「桌面可启动应用」意图。
+         「从已安装应用挑选入口白名单」照常可用，但不再能看到无桌面图标的服务/系统应用。 -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+
+    <!-- v7.4 隐私加固：
+         allowBackup=false 防止通知/待办/学习库被 adb backup 或云备份带出手机；
+         usesCleartextTraffic=false + networkSecurityConfig 强制只走系统信任的 HTTPS。 -->
+    <application
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+
+        <!-- 主界面 -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 复盘展示页（仅应用内/通知点击打开） -->
+        <activity
+            android:name=".ReviewActivity"
+            android:exported="false" />
+
+        <!-- 通用详情页：待办 / 日程 / 通知流 -->
+        <activity
+            android:name=".DetailActivity"
+            android:exported="false" />
+
+        <!-- v8.13.0：独立日程管理页（编辑时间 / 地点 / 说明、完成、加日历、删除） -->
+        <activity
+            android:name=".ScheduleManagerActivity"
+            android:exported="false" />
+
+        <!-- v8.14.19：「今天该干的事」完整清单窗口（通知「看全部」入口，标题不截断、完成与编辑分离） -->
+        <activity
+            android:name=".TodayListActivity"
+            android:exported="false" />
+
+        <!-- 通知入口服务：TodoNotificationListener，入口白名单过滤 + 本地解析；需用户手动授权通知使用权 -->
+        <service
+            android:name=".TodoNotificationListener"
+            android:label="@string/service_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- 闹钟接收器：到点提醒 + 每日复盘 -->
+        <receiver
+            android:name=".AlarmReceiver"
+            android:exported="false" />
+
+        <!-- v8.4：通知栏快捷操作（完成/稍后/加日历）；仅应用内显式广播，不对外暴露 -->
+        <receiver
+            android:name=".QuickActionReceiver"
+            android:exported="false" />
+
+        <!-- v8.14.0：常驻「今日待办」卡片的四个按钮（常驻开关 / 新建 / 全部完成 / 详情） -->
+        <receiver
+            android:name=".TodoCardReceiver"
+            android:exported="false" />
+
+        <!-- v8.7：时间变更通知的「撤销」动作；显式组件 + 应用内广播，不对外暴露 -->
+        <receiver
+            android:name=".UndoTimeChangeReceiver"
+            android:exported="false" />
+
+        <!-- v8.4：桌面小组件「今日待办速览」 -->
+        <receiver
+            android:name=".WidgetProvider"
+            android:exported="false"
+            android:label="今日待办速览">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_today_info" />
+        </receiver>
+
+        <!-- 开机 / 更新 / 时区变化后重建闹钟。
+             v7.4：加 RECEIVE_BOOT_COMPLETED 发送方权限，防止第三方 App 伪造广播唤醒。 -->
+        <receiver
+            android:name=".BootReceiver"
+            android:permission="android.permission.RECEIVE_BOOT_COMPLETED"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
