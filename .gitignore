@@ -1,0 +1,31 @@
+# Gradle / Android build
+.gradle/
+build/
+app/build/
+local.properties
+.gradle/
+*.iml
+.idea/
+.externalNativeBuild/
+.cxx/
+
+# Keystore & secrets (NEVER commit)
+*.jks
+*.keystore
+keystore.properties
+secrets.properties
+*apikey*
+*api-key*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Python / tooling
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+*.swp
