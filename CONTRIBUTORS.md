@@ -21,3 +21,5 @@ GitHub 仓库主页右侧的 Contributors 栏，是按**提交记录的作者邮
 
 > 备注：`Co-authored-by`  trailer 能让单条提交在详情页显示双作者，但 Contributors 栏通常只统计主作者（commit author），所以本仓库采用"两位作者各提交一次"的方式。
 <!-- 协作开发：赵彦博 (@zyb2026-code) 参与功能测试与场景规则设计 -->
+
+<!-- co-author: zyb2026-code -->
