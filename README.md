@@ -12,8 +12,8 @@
 
 | 贡献者 | GitHub | 主要分工 |
 | --- | --- | --- |
-| 赵彦博| [@zyb2026-code](https://github.com/zyb2026-code) | 项目发起 · 架构设计 · Android 端主体开发 |
-|鲁冠鑫 (Lu GuanXin)  | [@Secularity-9](https://github.com/Secularity-9) | 功能测试 · 场景规则 · 协作开发 |
+| 鲁冠鑫 (Lu GuanXin) | [@Secularity-9](https://github.com/Secularity-9) | 项目发起 · 架构设计 · Android 端主体开发 |
+| 赵彦博 | [@zyb2026-code](https://github.com/zyb2026-code) | 功能测试 · 场景规则 · 协作开发 |
 
 > 合作说明：两位作者均已加入仓库协作，提交记录会显示在右侧 Contributors 栏中。
 
@@ -37,8 +37,8 @@
 | 平台 | 状态 | 说明 |
 | --- | --- | --- |
 | **Android** | ✅ 完整可用 | 原生 Kotlin 实现，核心的通知监听能力在此端 |
-| **Windows** | 🚧 规划中 | 拟用 Flutter 重写，监听桌面通知 |
-| **Linux** | 🚧 规划中 | 拟用 Flutter 重写，监听 D-Bus / FreeDesktop 通知 |
+| **Windows** | ✅ 可用 | C# / .NET 10 WPF，读系统通知数据库，详见 [windows/](windows/) |
+| **Linux** | 🚧 规划中 | 拟用 D-Bus / FreeDesktop 通知接口实现 |
 | iOS | ⛔ 不提供 | 系统沙盒禁止第三方 App 读取其他 App 通知，核心功能无法实现 |
 
 详见 [docs/PLATFORMS.md](docs/PLATFORMS.md)。
