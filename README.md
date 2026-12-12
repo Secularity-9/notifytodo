@@ -46,14 +46,14 @@
 ## 快速开始
 
 ### 使用现成安装包
-到 Releases 下载最新的 `notifytodo-*.apk` 安装即可（Android 8.0+）。
+到 [Releases](../../releases) 下载最新的 `notifytodo-*.apk` 安装即可（Android 8.0+）。
 
 首次使用需授予两项权限：**通知使用权**（设置 → 通知 → 通知使用权）和**通知发布权限**。不授予也能手动添加待办，但自动识别不会工作。
 
 ### 从源码构建
 ```bash
-git clone https://github.com/Secularity-9/notifytodo.git
-cd notifytodo
+git clone https://github.com/Secularity-9/<repo>.git
+cd <repo>
 # 用 Android Studio 打开项目根目录，等待 Gradle 同步
 # Build → Generate Signed Bundle / APK，或命令行执行 gradle assembleDebug
 ```
