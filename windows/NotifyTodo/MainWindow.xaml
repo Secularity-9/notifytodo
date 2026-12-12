@@ -1,0 +1,96 @@
+<Window x:Class="NotifyTodo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="通知待办管家" Height="680" Width="900"
+        MinHeight="500" MinWidth="700"
+        Background="#FFF5F6FA"
+        xmlns:local="clr-namespace:NotifyTodo">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <Border Width="42" Height="42" CornerRadius="12" Background="#FF4F46E5">
+                    <TextBlock Text="✓" FontSize="24" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+                <StackPanel Margin="12,0,0,0">
+                    <TextBlock Text="通知待办管家" FontSize="20" FontWeight="SemiBold" Foreground="#FF1F2937"/>
+                    <TextBlock x:Name="SubtitleText" Text="把通知变成待办 · Windows 版" FontSize="12" Foreground="#FF9CA3AF"/>
+                </StackPanel>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <TextBlock x:Name="StatusText" Text="● 监听关闭" FontSize="12" Foreground="#FF9CA3AF" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                <Button x:Name="WatchToggleBtn" Content="开启通知监听" Style="{StaticResource PrimaryBtn}" Click="WatchToggle_Click"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- Toolbar -->
+        <Grid Grid.Row="1" Margin="0,0,0,12">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="AddBtn" Content="+ 手动添加" Style="{StaticResource PrimaryBtn}" Click="AddBtn_Click"/>
+                <Button x:Name="ScanBtn" Content="扫描最近通知" Style="{StaticResource GhostBtn}" Click="ScanBtn_Click" Margin="8,0,0,0"/>
+                <Button x:Name="ShowDoneBtn" Content="显示已完成" Style="{StaticResource GhostBtn}" Click="ShowDoneBtn_Click" Margin="4,0,0,0"/>
+                <Button x:Name="ClearBtn" Content="清空全部" Style="{StaticResource GhostBtn}" Click="ClearBtn_Click" Margin="4,0,0,0"/>
+            </StackPanel>
+            <TextBlock x:Name="CountText" Text="0 项待办" FontSize="13" Foreground="#FF6B7280" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- Todo list -->
+        <Border Grid.Row="2" Background="White" CornerRadius="14" Padding="4">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="TodoList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="8,6" Padding="14,12" CornerRadius="10" Background="#FFF9FAFC" BorderBrush="#FFECEFF4" BorderThickness="1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
+                                              IsChecked="{Binding Status, Converter={StaticResource StatusToBool}}"
+                                              Checked="TodoCheck_Changed" Unchecked="TodoCheck_Changed" Tag="{Binding Id}"/>
+                                    <StackPanel Grid.Column="1">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding Title}" FontSize="14" Foreground="#FF1F2937" FontWeight="Medium"/>
+                                            <Border Background="#FFFEE2E2" CornerRadius="4" Padding="5,1" Margin="8,0,0,0" VerticalAlignment="Center"
+                                                    Visibility="{Binding Priority, Converter={StaticResource HighToVisible}}">
+                                                <TextBlock Text="高优先" FontSize="10" Foreground="#FFDC2626"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                                            <TextBlock Text="{Binding DueDisplay}" FontSize="11" Foreground="#FF6B7280"/>
+                                            <TextBlock Text="{Binding SourceApp, StringFormat=' · 来自 {0}'}" FontSize="11" Foreground="#FF9CA3AF"
+                                                       Visibility="{Binding Source, Converter={StaticResource NotifToVisible}}"/>
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding Description}" FontSize="11" Foreground="#FF9CA3AF" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"
+                                                   Visibility="{Binding Description, Converter={StaticResource EmptyToCollapsed}}"/>
+                                    </StackPanel>
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Button Content="撤销" Style="{StaticResource GhostBtn}" Tag="{Binding Id}" Click="UndoBtn_Click"
+                                                Visibility="{Binding Status, Converter={StaticResource DoneToVisible}}"/>
+                                        <Button Content="删除" Style="{StaticResource GhostBtn}" Tag="{Binding Id}" Click="DeleteBtn_Click"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                            <DataTemplate.Triggers/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Footer -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,14,0,0">
+            <TextBlock Text="默认完全本地 · 通知内容不出本机 · 无需联网" FontSize="11" Foreground="#FFB0B7C3"/>
+            <TextBlock x:Name="VersionText" Text="v1.0 Windows" FontSize="11" Foreground="#FFB0B7C3" HorizontalAlignment="Right" Margin="0,0,0,0"/>
+        </StackPanel>
+    </Grid>
+</Window>
