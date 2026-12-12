@@ -12,8 +12,8 @@
 
 | 贡献者 | GitHub | 主要分工 |
 | --- | --- | --- |
-| 鲁冠鑫 (Lu GuanXin) | [@Secularity-9](https://github.com/Secularity-9) | 项目发起 · 架构设计 · Android 端主体开发 |
-| 赵彦博 | [@zyb2026-code](https://github.com/zyb2026-code) | 功能测试 · 场景规则 · 协作开发 |
+| 赵彦博| [@zyb2026-code](https://github.com/zyb2026-code) | 项目发起 · 架构设计 · Android 端主体开发 |
+|鲁冠鑫 (Lu GuanXin)  | [@Secularity-9](https://github.com/Secularity-9) | 功能测试 · 场景规则 · 协作开发 |
 
 > 合作说明：两位作者均已加入仓库协作，提交记录会显示在右侧 Contributors 栏中。
 
